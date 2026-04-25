@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>how many times have you done it?</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e0e0e; --surface: #181818; --border: #2a2a2a;
+    --accent: #ff4d4d; --accent2: #ff9966; --text: #f0ede6; --muted: #888;
+    --mono: 'DM Mono', monospace; --serif: 'Instrument Serif', serif;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--mono); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem 4rem; }
+  .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-size: 200px; opacity: 0.5; }
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 580px; }
+  header { text-align: center; margin-bottom: 3rem; padding-top: 1rem; }
+  .tag { display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 3px 10px; border-radius: 2px; margin-bottom: 1.2rem; }
+  h1 { font-family: var(--serif); font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 400; line-height: 1.15; color: var(--text); margin-bottom: 0.8rem; }
+  h1 em { font-style: italic; color: var(--accent2); }
+  .sub { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+  .questions { display: flex; flex-direction: column; gap: 1px; }
+  .q-block { background: var(--surface); border: 1px solid var(--border); padding: 1.4rem 1.6rem; transition: border-color 0.2s; }
+  .q-block:first-child { border-radius: 8px 8px 0 0; }
+  .q-block:last-child { border-radius: 0 0 8px 8px; }
+  .q-block:hover { border-color: #3a3a3a; }
+  .q-num { font-size: 10px; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 8px; }
+  .q-text { font-family: var(--serif); font-size: 1.05rem; color: var(--text); margin-bottom: 1.2rem; line-height: 1.4; }
+  .slider-row { display: flex; align-items: center; gap: 14px; }
+  input[type=range] { flex: 1; -webkit-appearance: none; height: 2px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; transition: transform 0.1s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .val { font-size: 14px; font-weight: 500; color: var(--accent2); min-width: 36px; text-align: right; }
+  .calc-btn { margin-top: 1.5rem; width: 100%; padding: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
+  .calc-btn:hover { opacity: 0.88; }
+  .calc-btn:active { transform: scale(0.99); }
+  #results { display: none; }
+  #results.show { display: block; }
+  .verdict-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; margin-bottom: 1px; }
+  .verdict-tag { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .verdict-title { font-family: var(--serif); font-size: 2.2rem; font-style: italic; color: var(--text); margin-bottom: 0.5rem; }
+  .verdict-sub { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+  .verdict-body { font-size: 13px; color: #ccc; line-height: 1.8; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-bottom: 1px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); padding: 1.2rem 1.4rem; }
+  .stat-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--accent2); line-height: 1; }
+  .stat-unit { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .share-btn { width: 100%; padding: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 0 0 8px 8px; cursor: pointer; transition: background 0.15s; margin-bottom: 1rem; }
+  .share-btn:hover { background: var(--surface); }
+  .reset-btn { width: 100%; padding: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); background: transparent; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .footer { margin-top: 3rem; text-align: center; font-size: 11px; color: #444; letter-spacing: 0.05em; }
+  @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrap">
+  <header>
+    <div class="tag">relationship & social stats</div>
+    <h1>how many times<br>have you <em>done it?</em></h1>
+    <p class="sub">7 questions. ruthless accuracy. no hopium spared.</p>
+  </header>
+
+  <div id="form">
+    <div class="questions">
+      <div class="q-block">
+        <div class="q-num">— 01</div>
+        <div class="q-text">How many relationships have you been in?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="20" value="3" id="s1" oninput="document.getElementById('v1').textContent=this.value">
+          <span class="val" id="v1">3</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 02</div>
+        <div class="q-text">How many times did you say "I'm sorry" and didn't mean it?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="200" value="25" step="5" id="s2" oninput="document.getElementById('v2').textContent=this.value">
+          <span class="val" id="v2">25</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 03</div>
+        <div class="q-text">How many times did you say "I'll be there in 5 minutes" and lied?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="500" value="60" step="10" id="s3" oninput="document.getElementById('v3').textContent=this.value">
+          <span class="val" id="v3">60</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 04</div>
+        <div class="q-text">How many times did you send or receive a "we need to talk" message?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="50" value="8" id="s4" oninput="document.getElementById('v4').textContent=this.value">
+          <span class="val" id="v4">8</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 05</div>
+        <div class="q-text">How many times did you read a message and reply hours later?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="1000" value="150" step="25" id="s5" oninput="document.getElementById('v5').textContent=this.value">
+          <span class="val" id="v5">150</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 06</div>
+        <div class="q-text">How many times did you say "never again" and did it again?</div>
+        <div class="slider-row">
+          <input type="range" min="0" max="100" value="15" step="5" id="s6" oninput="document.getElementById('v6').textContent=this.value">
+          <span class="val" id="v6">15</span>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-num">— 07</div>
+        <div class="q-text">How old are you?</div>
+        <div class="slider-row">
+          <input type="range" min="16" max="60" value="26" id="s7" oninput="document.getElementById('v7').textContent=this.value">
+          <span class="val" id="v7">26</span>
+        </div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calculate()">calculate my stats →</button>
+  </div>
+
+  <div id="results">
+    <div class="verdict-card">
+      <div class="verdict-tag">your result</div>
+      <div class="verdict-title" id="r-title"></div>
+      <div class="verdict-sub" id="r-sub"></div>
+      <div class="verdict-body" id="r-body"></div>
+    </div>
+    <div class="stat-grid" id="stat-grid"></div>
+    <button class="share-btn" onclick="share()">𝕏 share your result</button>
+    <button class="reset-btn" onclick="reset()">try again</button>
+  </div>
+
+  <div class="footer">not a therapist. obviously.</div>
+</div>
+
+<script>
+function calculate() {
+  const s1 = +document.getElementById('s1').value;
+  const s2 = +document.getElementById('s2').value;
+  const s3 = +document.getElementById('s3').value;
+  const s4 = +document.getElementById('s4').value;
+  const s5 = +document.getElementById('s5').value;
+  const s6 = +document.getElementById('s6').value;
+  const s7 = +document.getElementById('s7').value;
+
+  const lateMin = s3 * 22;
+  const lateHours = Math.round(lateMin / 60);
+  const ghostedHours = Math.round(s5 * 1.5);
+  const dramaScore = Math.round((s2 + s4 * 3 + s6 * 2) / Math.max(s7 - 15, 1));
+  const fakeSorryRate = s2 > 0 ? Math.round((s6 / s2) * 100) : 0;
+
+  let title, sub, body;
+  if (dramaScore < 5) {
+    title = "unbothered";
+    sub = "your drama score is suspiciously low. either you're incredibly healthy or you have no memory.";
+    body = "You've said a fake sorry " + s2 + " times in your life. You've been late a total of " + lateHours + " hours. Yet your drama score is just " + dramaScore + ". Either you're doing great or your brain is protecting you. Both are valid.";
+  } else if (dramaScore < 15) {
+    title = "average chaos";
+    sub = "not too calm, not a full storm. you're deeply, painfully normal.";
+    body = "You've left " + s5 + " messages on read — creating " + ghostedHours + " hours of silence. You said 'never again' and then did it again " + s6 + " times. Drama score: " + dramaScore + ". Honestly? We're all you.";
+  } else {
+    title = "drama phd";
+    sub = "congratulations. your life is a prestige TV show. season 4 is still airing.";
+    body = "Drama score: " + dramaScore + " — genuinely impressive. You were 'on your way' " + s3 + " times yet managed to be " + lateHours + " hours late in total. " + s2 + " fake apologies. " + s4 + " 'we need to talk' moments. And yet here you are. Respect.";
+  }
+
+  document.getElementById('r-title').textContent = title;
+  document.getElementById('r-sub').textContent = sub;
+  document.getElementById('r-body').textContent = body;
+
+  const stats = [
+    { label: "total time late", num: lateMin.toLocaleString(), unit: "minutes" },
+    { label: "hours of silence", num: ghostedHours.toLocaleString(), unit: "from leaving msgs on read" },
+    { label: "fake sorry rate", num: fakeSorryRate + "%", unit: "of apologies were empty" },
+    { label: "drama score", num: dramaScore, unit: "points per year of life" },
+  ];
+
+  document.getElementById('stat-grid').innerHTML = stats.map(s =>
+    '<div class="stat"><div class="stat-label">' + s.label + '</div><div class="stat-num">' + s.num + '</div><div class="stat-unit">' + s.unit + '</div></div>'
+  ).join('');
+
+  window._shareText = 'i calculated my relationship & social life stats\n\n— drama score: ' + dramaScore + '\n— fake sorry rate: ' + fakeSorryRate + '%\n— total time late: ' + lateMin.toLocaleString() + ' min\n— result: ' + title + '\n\ncalculate yours 👇\n[your link here]';
+
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('results').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function share() {
+  window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(window._shareText || ''), '_blank');
+}
+
+function reset() {
+  document.getElementById('form').style.display = 'block';
+  document.getElementById('results').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
