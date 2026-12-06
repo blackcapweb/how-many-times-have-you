@@ -4,7 +4,7 @@ A playful one page quiz about relationship and social stats. Answer 7 slider que
 
 ## Play
 
-Live page: https://blackcapeth.github.io/how-many-times-have-you/
+Live page: https://blackcapweb.github.io/how-many-times-have-you/
 
 ## How to use
 
