@@ -67,7 +67,7 @@
   <div id="form">
     <div class="questions">
       <div class="q-block">
-        <div class="q-num">— 01</div>
+        <div class="q-num">01</div>
         <div class="q-text">How many relationships have you been in?</div>
         <div class="slider-row">
           <input type="range" min="0" max="20" value="3" id="s1" oninput="document.getElementById('v1').textContent=this.value">
@@ -75,7 +75,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 02</div>
+        <div class="q-num">02</div>
         <div class="q-text">How many times did you say "I'm sorry" and didn't mean it?</div>
         <div class="slider-row">
           <input type="range" min="0" max="200" value="25" step="5" id="s2" oninput="document.getElementById('v2').textContent=this.value">
@@ -83,7 +83,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 03</div>
+        <div class="q-num">03</div>
         <div class="q-text">How many times did you say "I'll be there in 5 minutes" and lied?</div>
         <div class="slider-row">
           <input type="range" min="0" max="500" value="60" step="10" id="s3" oninput="document.getElementById('v3').textContent=this.value">
@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 04</div>
+        <div class="q-num">04</div>
         <div class="q-text">How many times did you send or receive a "we need to talk" message?</div>
         <div class="slider-row">
           <input type="range" min="0" max="50" value="8" id="s4" oninput="document.getElementById('v4').textContent=this.value">
@@ -99,7 +99,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 05</div>
+        <div class="q-num">05</div>
         <div class="q-text">How many times did you read a message and reply hours later?</div>
         <div class="slider-row">
           <input type="range" min="0" max="1000" value="150" step="25" id="s5" oninput="document.getElementById('v5').textContent=this.value">
@@ -107,7 +107,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 06</div>
+        <div class="q-num">06</div>
         <div class="q-text">How many times did you say "never again" and did it again?</div>
         <div class="slider-row">
           <input type="range" min="0" max="100" value="15" step="5" id="s6" oninput="document.getElementById('v6').textContent=this.value">
@@ -115,7 +115,7 @@
         </div>
       </div>
       <div class="q-block">
-        <div class="q-num">— 07</div>
+        <div class="q-num">07</div>
         <div class="q-text">How old are you?</div>
         <div class="slider-row">
           <input type="range" min="16" max="60" value="26" id="s7" oninput="document.getElementById('v7').textContent=this.value">
@@ -165,11 +165,11 @@ function calculate() {
   } else if (dramaScore < 15) {
     title = "average chaos";
     sub = "not too calm, not a full storm. you're deeply, painfully normal.";
-    body = "You've left " + s5 + " messages on read — creating " + ghostedHours + " hours of silence. You said 'never again' and then did it again " + s6 + " times. Drama score: " + dramaScore + ". Honestly? We're all you.";
+    body = "You've left " + s5 + " messages on read, creating " + ghostedHours + " hours of silence. You said 'never again' and then did it again " + s6 + " times. Drama score: " + dramaScore + ". Honestly? We're all you.";
   } else {
     title = "drama phd";
     sub = "congratulations. your life is a prestige TV show. season 4 is still airing.";
-    body = "Drama score: " + dramaScore + " — genuinely impressive. You were 'on your way' " + s3 + " times yet managed to be " + lateHours + " hours late in total. " + s2 + " fake apologies. " + s4 + " 'we need to talk' moments. And yet here you are. Respect.";
+    body = "Drama score: " + dramaScore + ". Genuinely impressive. You were 'on your way' " + s3 + " times yet managed to be " + lateHours + " hours late in total. " + s2 + " fake apologies. " + s4 + " 'we need to talk' moments. And yet here you are. Respect.";
   }
 
   document.getElementById('r-title').textContent = title;
@@ -187,7 +187,7 @@ function calculate() {
     '<div class="stat"><div class="stat-label">' + s.label + '</div><div class="stat-num">' + s.num + '</div><div class="stat-unit">' + s.unit + '</div></div>'
   ).join('');
 
-  window._shareText = 'i calculated my relationship & social life stats\n\n— drama score: ' + dramaScore + '\n— fake sorry rate: ' + fakeSorryRate + '%\n— total time late: ' + lateMin.toLocaleString() + ' min\n— result: ' + title + '\n\ncalculate yours 👇\n[your link here]';
+  window._shareText = 'i calculated my relationship & social life stats\n\n• drama score: ' + dramaScore + '\n• fake sorry rate: ' + fakeSorryRate + '%\n• total time late: ' + lateMin.toLocaleString() + ' min\n• result: ' + title + '\n\ncalculate yours 👇\n[your link here]';
 
   document.getElementById('form').style.display = 'none';
   document.getElementById('results').classList.add('show');
