@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Seven question quiz that turns your relationship and social habits into shareable stats.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="how many times have you done it?">
+<meta property="og:description" content="Seven question quiz that turns your relationship and social habits into shareable stats.">
+<meta property="og:url" content="https://blackcapweb.github.io/how-many-times-have-you/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 <title>how many times have you done it?</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -187,7 +193,7 @@ function calculate() {
     '<div class="stat"><div class="stat-label">' + s.label + '</div><div class="stat-num">' + s.num + '</div><div class="stat-unit">' + s.unit + '</div></div>'
   ).join('');
 
-  window._shareText = 'i calculated my relationship & social life stats\n\n• drama score: ' + dramaScore + '\n• fake sorry rate: ' + fakeSorryRate + '%\n• total time late: ' + lateMin.toLocaleString() + ' min\n• result: ' + title + '\n\ncalculate yours 👇\n[your link here]';
+  window._shareText = 'i calculated my relationship & social life stats\n\n• drama score: ' + dramaScore + '\n• fake sorry rate: ' + fakeSorryRate + '%\n• total time late: ' + lateMin.toLocaleString() + ' min\n• result: ' + title + '\n\ncalculate yours 👇\n' + location.origin + location.pathname;
 
   document.getElementById('form').style.display = 'none';
   document.getElementById('results').classList.add('show');
