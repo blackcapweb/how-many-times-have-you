@@ -181,10 +181,16 @@ function calculate() {
   document.getElementById('r-sub').textContent = sub;
   document.getElementById('r-body').textContent = body;
 
+  const talks = s1 > 0
+    ? { label: "serious talks", num: (Math.round(s4 / s1 * 10) / 10).toLocaleString(), unit: "'we need to talk' per relationship" }
+    : { label: "serious talks", num: s4.toLocaleString(), unit: "with zero relationships" };
+
   const stats = [
     { label: "total time late", num: lateMin.toLocaleString(), unit: "minutes" },
     { label: "hours of silence", num: ghostedHours.toLocaleString(), unit: "from leaving msgs on read" },
     { label: "fake sorries", num: s2.toLocaleString(), unit: "apologies you didn't mean" },
+    talks,
+    { label: "broken promises", num: s6.toLocaleString(), unit: "'never again', then again" },
     { label: "drama score", num: dramaScore, unit: "points per year since 15" },
   ];
 
