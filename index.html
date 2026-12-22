@@ -161,7 +161,6 @@ function calculate() {
   const lateHours = Math.round(lateMin / 60);
   const ghostedHours = Math.round(s5 * 1.5);
   const dramaScore = Math.round((s2 + s4 * 3 + s6 * 2) / Math.max(s7 - 15, 1));
-  const fakeSorryRate = s2 > 0 ? Math.round((s6 / s2) * 100) : 0;
 
   let title, sub, body;
   if (dramaScore < 5) {
@@ -185,15 +184,15 @@ function calculate() {
   const stats = [
     { label: "total time late", num: lateMin.toLocaleString(), unit: "minutes" },
     { label: "hours of silence", num: ghostedHours.toLocaleString(), unit: "from leaving msgs on read" },
-    { label: "fake sorry rate", num: fakeSorryRate + "%", unit: "of apologies were empty" },
-    { label: "drama score", num: dramaScore, unit: "points per year of life" },
+    { label: "fake sorries", num: s2.toLocaleString(), unit: "apologies you didn't mean" },
+    { label: "drama score", num: dramaScore, unit: "points per year since 15" },
   ];
 
   document.getElementById('stat-grid').innerHTML = stats.map(s =>
     '<div class="stat"><div class="stat-label">' + s.label + '</div><div class="stat-num">' + s.num + '</div><div class="stat-unit">' + s.unit + '</div></div>'
   ).join('');
 
-  window._shareText = 'i calculated my relationship & social life stats\n\n• drama score: ' + dramaScore + '\n• fake sorry rate: ' + fakeSorryRate + '%\n• total time late: ' + lateMin.toLocaleString() + ' min\n• result: ' + title + '\n\ncalculate yours 👇\n' + location.origin + location.pathname;
+  window._shareText = 'i calculated my relationship & social life stats\n\n• drama score: ' + dramaScore + '\n• fake sorries: ' + s2 + '\n• total time late: ' + lateMin.toLocaleString() + ' min\n• result: ' + title + '\n\ncalculate yours 👇\n' + location.origin + location.pathname;
 
   document.getElementById('form').style.display = 'none';
   document.getElementById('results').classList.add('show');
